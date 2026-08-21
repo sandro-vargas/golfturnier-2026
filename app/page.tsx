@@ -263,16 +263,33 @@ export default function VarnaGolfApp() {
   };
 
   const handleScoreChange = (day: number, playerId: string, value: string) => {
-    const val = parseInt(value, 10) || 0;
-    let updated = { ...scores, [`${day}_${playerId}`]: val };
+    let updated = { ...scores };
+    const key = `${day}_${playerId}`;
 
-    if (day === 1) {
-      if (playerId === "patrick" || playerId === "alec") {
-        updated[`1_patrick`] = val;
-        updated[`1_alec`] = val;
-      } else if (playerId === "robin" || playerId === "sandro") {
-        updated[`1_robin`] = val;
-        updated[`1_sandro`] = val;
+    if (value === "" || value === undefined) {
+      delete updated[key];
+      if (day === 1) {
+        if (playerId === "patrick" || playerId === "alec") {
+          delete updated[`1_patrick`];
+          delete updated[`1_alec`];
+        } else if (playerId === "robin" || playerId === "sandro") {
+          delete updated[`1_robin`];
+          delete updated[`1_sandro`];
+        }
+      }
+    } else {
+      const val = parseInt(value, 10);
+      const cleanVal = isNaN(val) ? 0 : val;
+      updated[key] = cleanVal;
+
+      if (day === 1) {
+        if (playerId === "patrick" || playerId === "alec") {
+          updated[`1_patrick`] = cleanVal;
+          updated[`1_alec`] = cleanVal;
+        } else if (playerId === "robin" || playerId === "sandro") {
+          updated[`1_robin`] = cleanVal;
+          updated[`1_sandro`] = cleanVal;
+        }
       }
     }
 
@@ -619,7 +636,8 @@ export default function VarnaGolfApp() {
                 <div className="space-y-2.5">
                   {players.map((p) => {
                     const courseHcp = calcCourseHcp(p.hcp, d.cr, d.slope, d.par);
-                    const currentScore = scores[`${d.day}_${p.id}`] ?? "";
+                    const currentScore = scores[`${d.day}_${p.id}`];
+                    const displayValue = currentScore !== undefined ? currentScore : "";
 
                     return (
                       <div key={p.id} className="flex items-center justify-between bg-[#3b3d40] p-3 rounded-lg border border-slate-600/60">
@@ -633,8 +651,9 @@ export default function VarnaGolfApp() {
                           <input
                             type="number"
                             inputMode="numeric"
-                            placeholder="Pkt"
-                            value={currentScore}
+                            placeholder="-"
+                            value={displayValue}
+                            onFocus={(e) => e.target.select()}
                             onChange={(e) => handleScoreChange(d.day, p.id, e.target.value)}
                             className="w-20 bg-[#292a2c] border border-slate-600 rounded-lg px-3 py-2 text-center text-base font-black text-white focus:outline-none focus:border-[#fe5600] focus:ring-1 focus:ring-[#fe5600]"
                           />
@@ -706,7 +725,9 @@ export default function VarnaGolfApp() {
                       <input
                         type="number"
                         step="0.1"
-                        value={p.hcp}
+                        value={p.hcp === 0 ? "" : p.hcp}
+                        placeholder="0"
+                        onFocus={(e) => e.target.select()}
                         onChange={(e) => handleHcpChange(p.id, e.target.value)}
                         className="w-16 bg-[#292a2c] border border-slate-600 rounded px-2 py-1 text-center text-xs font-bold text-white focus:outline-none focus:border-[#fe5600]"
                       />
