@@ -1,0 +1,28 @@
+{
+  "name": "Geier Golf Trophy 2026",
+  "short_name": "Golf 2026",
+  "description": "Golfclub Geier Trophy 2026 - Live Leaderboard & Score Tracker für Varna, Bulgarien",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#53565A",
+  "theme_color": "#fe5600",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
