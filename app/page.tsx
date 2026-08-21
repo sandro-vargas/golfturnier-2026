@@ -510,7 +510,118 @@ export default function VarnaGolfApp() {
         {/* LEADERBOARD TAB */}
         {activeTab === "leaderboard" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            {/* Tournament Performance Summary Box */}
+            <div className="bg-gradient-to-br from-[#292a2c] via-[#323438] to-[#292a2c] border-2 border-[#fe5600]/80 rounded-2xl p-4 shadow-xl space-y-3.5 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#fe5600]/10 rounded-full blur-2xl pointer-events-none" />
+              
+              <div className="flex items-center justify-between border-b border-slate-700 pb-2.5">
+                <div className="flex items-center gap-2">
+                  <div className="p-1.5 rounded-lg bg-[#fe5600]/20 text-[#fe5600] border border-[#fe5600]/40">
+                    <Trophy className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-extrabold text-[#fe5600] uppercase tracking-wider block">
+                      Abschlussbericht 2026
+                    </span>
+                    <h2 className="text-sm font-black text-white font-heading tracking-tight">
+                      Turnier-Zusammenfassung & Analyse
+                    </h2>
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold text-amber-400 bg-amber-950/60 border border-amber-800/80 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" /> Sieger: Sandro 🏆
+                </span>
+              </div>
+
+              {/* Quick Summary / Key Highlights */}
+              <div className="bg-[#212224]/90 rounded-xl p-3 border border-slate-700/80 space-y-2 text-xs">
+                <p className="text-slate-200 leading-relaxed text-[11px]">
+                  <strong>Sandro Galli</strong> holt sich mit <strong>149 Punkten</strong> den Turniersieg der Geier Golf Trophy 2026! Den Grundstein legte er mit der Turnier-Bestleistung von <strong>37 Netto</strong> auf BlackSeaRama sowie zwei souveränen 30er-Runden auf Lighthouse.
+                </p>
+
+                {/* Day by Day Mini Matrix */}
+                <div className="overflow-x-auto pt-1">
+                  <table className="w-full text-center text-[10px] border-collapse">
+                    <thead>
+                      <tr className="text-slate-400 border-b border-slate-700">
+                        <th className="text-left py-1 font-semibold">Spieler</th>
+                        <th className="py-1">T1</th>
+                        <th className="py-1">T2</th>
+                        <th className="py-1">T3</th>
+                        <th className="py-1">T4</th>
+                        <th className="py-1">T5</th>
+                        <th className="py-1 text-[#fe5600] font-bold">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60 text-slate-200">
+                      <tr className="bg-[#fe5600]/10 font-bold">
+                        <td className="text-left py-1 text-white flex items-center gap-1">
+                          🥇 Sandro
+                        </td>
+                        <td>30</td>
+                        <td className="text-amber-400 font-extrabold">37</td>
+                        <td>19</td>
+                        <td>31</td>
+                        <td>30</td>
+                        <td className="text-[#fe5600] font-black">149 Pkt</td>
+                      </tr>
+                      <tr>
+                        <td className="text-left py-1 text-slate-300">🥈 Patrick</td>
+                        <td>32</td>
+                        <td>31</td>
+                        <td className="text-emerald-400 font-bold">26</td>
+                        <td>24</td>
+                        <td>26</td>
+                        <td className="text-slate-100 font-bold">143 Pkt</td>
+                      </tr>
+                      <tr>
+                        <td className="text-left py-1 text-slate-300">🥉 Alec</td>
+                        <td>32</td>
+                        <td>28</td>
+                        <td>22</td>
+                        <td>27</td>
+                        <td>25</td>
+                        <td className="text-slate-100 font-bold">138 Pkt</td>
+                      </tr>
+                      <tr>
+                        <td className="text-left py-1 text-slate-300">🎖️ Robin</td>
+                        <td>30</td>
+                        <td>26</td>
+                        <td>25</td>
+                        <td>27</td>
+                        <td>23</td>
+                        <td className="text-slate-100 font-bold">135 Pkt</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Special Awards Overview */}
+              <div className="grid grid-cols-2 gap-2 text-[11px]">
+                <div className="bg-[#212224]/80 p-2.5 rounded-lg border border-slate-700/80">
+                  <span className="text-[10px] font-bold text-[#fe5600] flex items-center gap-1 mb-1">
+                    <Target className="w-3.5 h-3.5" /> Nearest to the Pin
+                  </span>
+                  <div className="text-slate-300 space-y-0.5 text-[10px]">
+                    <div>• T2: <strong>Sandro</strong> (Loch 13)</div>
+                    <div>• T5: <strong>Patrick</strong> (Loch 12)</div>
+                  </div>
+                </div>
+                <div className="bg-[#212224]/80 p-2.5 rounded-lg border border-slate-700/80">
+                  <span className="text-[10px] font-bold text-[#fe5600] flex items-center gap-1 mb-1">
+                    <Zap className="w-3.5 h-3.5" /> Longest Drive
+                  </span>
+                  <div className="text-slate-300 space-y-0.5 text-[10px]">
+                    <div>• T1: <strong>Patrick</strong> (Loch 7)</div>
+                    <div>• T2/T3: <strong>Robin (2x)</strong></div>
+                    <div>• T4/T5: <strong>Alec (2x)</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
                 <Award className="w-4 h-4 text-[#fe5600]" />
                 Live Gesamtwertung
